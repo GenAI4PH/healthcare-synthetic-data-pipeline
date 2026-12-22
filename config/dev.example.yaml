@@ -1,0 +1,6 @@
+environment: dev
+profile: HEALTHCARE_DEV
+catalog: healthcare_dev
+cluster_id: REPLACE_WITH_CLUSTER_ID
+# Reserved for phase 2; not accessed in phase 1.
+source_uri: s3://REPLACE_WITH_BUCKET/synthea/

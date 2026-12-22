@@ -1,0 +1,13 @@
+bundle:
+  name: healthcare-synthetic-data-pipeline
+include:
+  - resources/*.yml
+variables:
+  catalog:
+    default: healthcare_dev
+  cluster_id:
+    description: Existing authorized Databricks cluster ID
+targets:
+  dev:
+    default: true
+    mode: development

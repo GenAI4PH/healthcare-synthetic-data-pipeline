@@ -1,0 +1,10 @@
+resources:
+  jobs:
+    foundation_smoke:
+      name: healthcare-foundation-smoke
+      tasks:
+        - task_key: verify_schemas
+          existing_cluster_id: ${var.cluster_id}
+          spark_python_task:
+            python_file: ../pipelines/databricks/smoke.py
+            parameters: ["${var.catalog}"]
