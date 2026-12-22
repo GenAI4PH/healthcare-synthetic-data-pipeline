@@ -13,7 +13,7 @@ LAYERS = ("bronze", "canonical", "silver", "gold", "metadata", "quarantine")
 def load_config(path):
     cfg = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(cfg, dict):
-        raise ValueError("Configuration must be a mapping")
+        raise TypeError("Configuration must be a mapping")
     for key in ("catalog", "profile", "cluster_id"):
         if not isinstance(cfg.get(key), str) or not cfg[key].strip():
             raise ValueError(f"Missing {key}")
@@ -69,7 +69,7 @@ def main():
         from databricks.sdk import WorkspaceClient
         client = WorkspaceClient(profile=cfg["profile"])
         print(json.dumps(execute(client, cfg, args.command, args.approve), indent=2))
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - top-level CLI boundary; never expose SDK response details
         # Do not print remote exception bodies, credentials or request headers.
         print(f"Preflight/deployment failed: {type(exc).__name__}. Check configuration and permissions.", file=sys.stderr)
         return 1
